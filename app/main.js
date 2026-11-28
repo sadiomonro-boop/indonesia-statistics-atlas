@@ -87,7 +87,7 @@ function wireYearPicker() {
 const ECON_NOTES = {
   growth: "Real GDP grew 5.0% in 2024, after a 5.1% rise in 2023 and the 2.1% contraction of 2020.",
   inflation: "Inflation fell to 1.6% in 2024, its lowest since 2020, after peaking at 5.5% in 2022.",
-  unemployment: "Unemployment fell to 4.8% in 2024, the lowest in the series, down from 7.1% in 2020.",
+  unemployment: "Unemployment fell to 4.9% in 2024, the lowest in this six-year series, down from 7.1% in 2020.",
 };
 
 function wireMetricSwitcher() {

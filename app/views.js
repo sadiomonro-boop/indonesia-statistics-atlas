@@ -92,14 +92,14 @@ export function overviewView() {
 // ---- Population ----
 export function populationView() {
   return `
-  ${sectionHead("Population", "Indonesia is the world's fourth most populous country. About 284 million people live across more than 17,000 islands, and more than half of them on Java.", "World Bank, 2024; BPS, 2024.")}
+  ${sectionHead("Population", "Indonesia is the world's fourth most populous country. About 282 million people live across more than 17,000 islands, and more than half of them on Java.", "BPS, 2024; United Nations, 2024.")}
   <div class="two-col">
     <section class="card">
       <h2>Population growth, 2015–2024</h2>
       <p class="card-sub">Millions, mid-year estimates</p>
       ${lineChart(POPULATION_SERIES, { label: "Population 2015 to 2024", color: "#0b6e63" })}
       ${sourceLine("BPS, 2015–2024")}
-      <p>Growth has slowed to about 0.8% a year. The median age is about 30 years.</p>
+      <p>Growth has slowed to about 0.8% a year. The median age is about 30 years (UN World Population Prospects, 2024).</p>
     </section>
     <section class="card">
       <h2>Age structure</h2>
@@ -159,24 +159,24 @@ export function economyView() {
 // ---- Health ----
 export function healthView() {
   return `
-  ${sectionHead("Health", "Life expectancy is about 74 years. The big story of the last decade is falling child mortality and a national push against stunting.", "BPS, 2024; World Bank, 2023; Ministry of Health, 2024.")}
+  ${sectionHead("Health", "Life expectancy is about 74 years. The big story of the last decade is falling child mortality and a national push against stunting.", "BPS, 2024; World Bank, 2023–2024; Ministry of Health, 2024.")}
   <section class="card"><h2>Health in figures</h2><div class="stat-list">${statRows(HEALTH)}</div></section>
   <section class="card note-card">
     <h2>What to watch</h2>
-    <p>Stunting fell to 19.8% of children under five in the 2024 national survey, down from about one in three a decade earlier — but one child in five is still stunted. Infant mortality is about 12 per 1,000 live births.</p>
-    ${sourceLine("Ministry of Health, 2024; World Bank, 2023")}
+    <p>Stunting fell to 19.8% of children under five in the 2024 national survey, down from 37.2% in the 2013 Riskesdas survey — but one child in five is still stunted. Infant mortality is 15.2 per 1,000 live births.</p>
+    ${sourceLine("Ministry of Health, 2013 and 2024; World Bank, 2024")}
   </section>`;
 }
 
 // ---- Education ----
 export function educationView() {
   return `
-  ${sectionHead("Education", "Almost every adult can read and write, nearly every child is in primary school, and about one in three young people reaches university.", "BPS, 2023–2024; World Bank, 2022–2023.")}
+  ${sectionHead("Education", "Almost every adult can read and write, nearly every child is in primary school, and about four in ten young people reaches university.", "BPS, 2023–2024; World Bank, 2023.")}
   <section class="card"><h2>Education in figures</h2><div class="stat-list">${statRows(EDUCATION)}</div></section>
   <section class="card note-card">
     <h2>What to watch</h2>
-    <p>The average Indonesian adult has 9.0 years of schooling — up from about 7.6 years in 2010. The gap now is not getting children into school, but what they learn there and who reaches university.</p>
-    ${sourceLine("BPS, 2024; World Bank, 2023")}
+    <p>The average Indonesian adult has 8.9 years of schooling — up from 7.7 years in 2014. The gap now is not getting children into school, but what they learn there and who reaches university.</p>
+    ${sourceLine("BPS, 2014–2024; World Bank, 2023")}
   </section>`;
 }
 
@@ -187,8 +187,8 @@ export function environmentView() {
   <section class="card"><h2>Environment and energy in figures</h2><div class="stat-list">${statRows(ENVIRONMENT)}</div></section>
   <section class="card note-card">
     <h2>What to watch</h2>
-    <p>Forest covers about 49% of the land, down from about 65% in 1990. Coal still dominates power generation, while renewables — mostly hydro and geothermal — supply about 19% of primary energy.</p>
-    ${sourceLine("World Bank, 2022; Ministry of Energy, 2023")}
+    <p>Forest covers about 51% of the land, down from about 64% in 1990. Coal still dominates power generation, while renewables — mostly hydro and geothermal — supply about 19% of primary energy.</p>
+    ${sourceLine("World Bank, 1990 and 2022; Ministry of Energy, 2023")}
   </section>`;
 }
 
@@ -199,7 +199,7 @@ export function regionsView() {
     <td>${esc(r.capital)}</td><td class="num">${r.areaKm2.toLocaleString("en-US")}</td>
     <td class="num">${r.density.toLocaleString("en-US")}</td></tr>`).join("");
   return `
-  ${sectionHead("Regions", "Indonesia has 38 provinces. These are the ten largest by population — Java's four provinces alone hold more than half the country.", "BPS, 2024 (approx.).")}
+  ${sectionHead("Regions", "Indonesia has 38 provinces. These are the ten largest by population — Java's provinces in this table hold more than half the country.", "BPS, 2024 (approx.).")}
   <section class="card">
     <h2>Ten largest provinces</h2>
     <div class="search-row">
@@ -233,7 +233,7 @@ export function sourcesView() {
   <section class="card"><h2>Sources used</h2><div class="stat-list">${items}</div></section>
   <section class="card note-card">
     <h2>A note on accuracy</h2>
-    <p>Figures are labelled with their source and year wherever they appear. Where two sources disagree slightly — for example, population in 2024 — the site uses the source named on that figure and says “approx.”. Nothing on this site is a forecast or an estimate of our own. ${esc(SITE.name)} is an independent reference site, not affiliated with BPS, the World Bank or the IMF.</p>
+    <p>Figures are labelled with their source and year wherever they appear. Where two sources disagree slightly, the site uses the source named on that figure and says “approx.”. Nothing on this site is a forecast or an estimate of our own. ${esc(SITE.name)} is an independent reference site, not affiliated with BPS, the World Bank or the IMF.</p>
   </section>`;
 }
 

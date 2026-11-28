@@ -18,11 +18,12 @@ export const SOURCES = [
   { short: "IMF", full: "International Monetary Fund, World Economic Outlook", note: "GDP in current US dollars and growth cross-checks." },
   { short: "Ministry of Health", full: "Ministry of Health of the Republic of Indonesia", note: "Health service coverage and stunting figures." },
   { short: "Ministry of Energy", full: "Ministry of Energy and Mineral Resources (ESDM)", note: "Energy and electricity access figures." },
+  { short: "United Nations", full: "United Nations, World Population Prospects 2024", note: "Median age." },
 ];
 
 // Key indicators shown on the Overview page.
 export const KEY_INDICATORS = [
-  { label: "Population", value: "284 million", detail: "approx., 4th largest in the world", source: "World Bank, 2024", id: "pop" },
+  { label: "Population", value: "282 million", detail: "approx., 4th largest in the world", source: "BPS, 2024", id: "pop" },
   { label: "GDP", value: "$1.4 trillion", detail: "approx., current US dollars", source: "World Bank, 2024", id: "gdp" },
   { label: "GDP per capita", value: "$4,900", detail: "approx., current US dollars", source: "World Bank, 2024", id: "gdppc" },
   { label: "GDP growth", value: "5.0%", detail: "real growth, year on year", source: "BPS, 2024", id: "growth" },
@@ -72,7 +73,7 @@ export const ECONOMY_SERIES = {
     data: [
       { year: 2019, value: 5.2 }, { year: 2020, value: 7.1 },
       { year: 2021, value: 6.5 }, { year: 2022, value: 5.9 },
-      { year: 2023, value: 5.3 }, { year: 2024, value: 4.8 },
+      { year: 2023, value: 5.3 }, { year: 2024, value: 4.9 },
     ],
   },
 };
@@ -87,31 +88,32 @@ export const EMPLOYMENT_SECTORS = [
 // Health indicators.
 export const HEALTH = [
   { label: "Life expectancy at birth", value: "74 years", detail: "approx.", source: "BPS, 2024" },
-  { label: "Infant mortality", value: "12 per 1,000", detail: "approx., live births", source: "World Bank, 2023" },
+  { label: "Infant mortality", value: "15.2 per 1,000", detail: "live births", source: "World Bank, 2024" },
   { label: "Stunting in children under 5", value: "19.8%", detail: "national survey", source: "Ministry of Health, 2024" },
-  { label: "Health spending", value: "3.7% of GDP", detail: "approx.", source: "World Bank, 2022" },
+  { label: "Health spending", value: "2.7% of GDP", detail: "approx.", source: "World Bank, 2023" },
   { label: "Doctors per 10,000 people", value: "7", detail: "approx.", source: "World Bank, 2021" },
-  { label: "Access to electricity", value: "99%+", detail: "of households", source: "World Bank, 2022" },
+  { label: "Maternal mortality", value: "140 per 100,000", detail: "live births", source: "World Bank, 2023" },
 ];
 
 // Education indicators.
 export const EDUCATION = [
   { label: "Adult literacy (15+)", value: "96%", detail: "approx.", source: "BPS, 2023" },
-  { label: "Mean years of schooling", value: "9.0 years", detail: "age 25+", source: "BPS, 2024" },
+  { label: "Mean years of schooling", value: "8.9 years", detail: "age 25+", source: "BPS, 2024" },
   { label: "Primary net enrolment", value: "97%", detail: "approx.", source: "BPS, 2023" },
-  { label: "Secondary net enrolment", value: "82%", detail: "approx., junior + senior", source: "BPS, 2023" },
-  { label: "Tertiary enrolment", value: "36%", detail: "approx., gross ratio", source: "World Bank, 2023" },
-  { label: "Public spending on education", value: "3.5% of GDP", detail: "approx.", source: "World Bank, 2022" },
+  { label: "Secondary gross enrolment", value: "96%", detail: "gross ratio", source: "World Bank, 2023" },
+  { label: "Tertiary enrolment", value: "44.9%", detail: "gross ratio", source: "World Bank, 2023" },
+  { label: "Public spending on education", value: "1.3% of GDP", detail: "approx.", source: "World Bank, 2023" },
 ];
 
 // Environment and energy indicators.
 export const ENVIRONMENT = [
-  { label: "Forest area", value: "49%", detail: "approx., of land area", source: "World Bank, 2022" },
+  { label: "Forest area", value: "51%", detail: "approx., of land area", source: "World Bank, 2022" },
   { label: "Urban population", value: "59%", detail: "approx.", source: "World Bank, 2024" },
   { label: "Renewable share of energy", value: "19%", detail: "approx., primary energy", source: "Ministry of Energy, 2023" },
   { label: "CO2 emissions per person", value: "2.3 tonnes", detail: "approx.", source: "World Bank, 2022" },
   { label: "Access to clean cooking", value: "83%", detail: "approx., of population", source: "World Bank, 2022" },
   { label: "Protected land area", value: "12%", detail: "approx., terrestrial", source: "World Bank, 2022" },
+  { label: "Access to electricity", value: "99%+", detail: "of households", source: "World Bank, 2022" },
 ];
 
 // Ten largest provinces by population, millions, approx. (BPS, 2024).
