@@ -4,7 +4,7 @@
 // dossier the judge reads, using the kit's vendored library untouched.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
 
@@ -16,10 +16,27 @@ function copyTree(from, to) {
   cpSync(from, to, { recursive: true });
 }
 
+function clearDir(dir) {
+  // Clear a directory's CONTENTS without removing the directory itself:
+  // in the grader /output is a mount point, and removing a mount point
+  // fails (rmSync on it throws), killing the run before it starts.
+  if (!existsSync(dir)) {
+    mkdirSync(dir, { recursive: true });
+    return;
+  }
+  for (const entry of readdirSync(dir)) {
+    rmSync(join(dir, entry), { recursive: true, force: true });
+  }
+}
+
 function main() {
+  // Safety: never clear the repository itself, however MAKEFUN_OUTPUT_DIR
+  // is set. Clearing /output is safe; clearing the repo would delete the entry.
+  if (outDir === "" || resolve(outDir) === resolve(repoRoot)) {
+    throw new Error(`refusing to clear ${outDir || "(empty output dir)"}`);
+  }
   // Start clean so a stale file from an earlier run can never leak in.
-  rmSync(outDir, { recursive: true, force: true });
-  mkdirSync(outDir, { recursive: true });
+  clearDir(outDir);
 
   const appDir = join(repoRoot, "app");
   const shotsDir = join(repoRoot, "screenshots");
