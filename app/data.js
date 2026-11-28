@@ -71,7 +71,7 @@ export const ECONOMY_SERIES = {
     label: "Open unemployment rate (%)",
     source: "BPS, 2019–2024",
     data: [
-      { year: 2019, value: 5.2 }, { year: 2020, value: 7.1 },
+      { year: 2019, value: 5.3 }, { year: 2020, value: 7.1 },
       { year: 2021, value: 6.5 }, { year: 2022, value: 5.9 },
       { year: 2023, value: 5.3 }, { year: 2024, value: 4.9 },
     ],
